@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="ru">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,14 +12,14 @@
     <link rel="stylesheet" href="{{ asset('css/search.css') }}?v={{ filemtime(public_path('css/search.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/modal.css') }}?v={{ filemtime(public_path('css/modal.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/toast.css') }}?v={{ filemtime(public_path('css/toast.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/mobile.css') }}?v={{ filemtime(public_path('css/mobile.css')) }}">
 </head>
-
 <body>
     <div class="shell">
         <header class="topbar">
             <div class="topbar-start">
-                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Меню</button>
                 <a class="brand" href="{{ route('home') }}">Capsulify</a>
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Меню</button>
             </div>
 
             <nav id="main-nav" class="nav">
@@ -29,13 +28,13 @@
                 <a href="{{ route('notes.index') }}">Заметки</a>
                 <a href="{{ route('search') }}">Поиск</a>
 
-                <form method="POST" action="{{ route('logout') }}">
+                <button class="theme-toggle nav-item" type="button" aria-pressed="false">Тема</button>
+
+                <form method="POST" action="{{ route('logout') }}" class="nav-form">
                     @csrf
-                    <button type="submit" class="link-button">Выйти</button>
+                    <button type="submit" class="link-button nav-item">Выйти</button>
                 </form>
             </nav>
-
-            <button class="theme-toggle" type="button" aria-pressed="false">Тема</button>
         </header>
 
         <main class="page">
@@ -49,5 +48,4 @@
 
     <script src="{{ asset('js/app.js') }}?v={{ filemtime(public_path('js/app.js')) }}" defer></script>
 </body>
-
 </html>

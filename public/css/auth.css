@@ -1,92 +1,109 @@
 .container {
-    max-width: 420px;
-    margin: 1rem auto 3rem;
-    padding: 1.25rem;
+    max-width: 400px;
+    margin: 4rem auto;
+    padding: 2rem;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
 }
 
 .container-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 1rem;
-    margin-bottom: 1rem;
+    margin-bottom: 2rem;
 }
 
 .brand {
     font-weight: 700;
     color: var(--text);
     text-decoration: none;
+    font-size: 1.25rem;
 }
 
 h1 {
-    margin: 0 0 1rem;
+    margin: 0 0 1.5rem;
     font-size: 1.25rem;
     font-weight: 600;
+    text-align: center;
 }
 
 label {
     display: block;
-    margin: 0.75rem 0 0.25rem;
+    margin: 1rem 0 0.5rem;
     font-weight: 500;
+    color: var(--text);
+    font-size: 0.95rem;
 }
 
 input {
     width: 100%;
-    padding: 0.55rem 0.7rem;
+    padding: 0.75rem 1rem;
     border: 1px solid var(--input-border);
-    border-radius: 6px;
+    border-radius: 8px;
     background: var(--surface);
     color: var(--text);
     font: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 input:focus {
-    outline: 2px solid var(--focus);
-    outline-offset: 1px;
+    outline: none;
+    border-color: var(--text);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
 }
 
 .container button {
-    margin-top: 1rem;
+    margin-top: 1.5rem;
     width: 100%;
-    padding: 0.6rem;
+    padding: 0.75rem;
     border: 1px solid var(--primary);
-    border-radius: 6px;
+    border-radius: 8px;
     background: var(--primary);
     color: var(--primary-text);
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
+    transition: opacity 0.2s ease;
 }
 
-.container button:focus {
-    outline: 2px solid var(--focus);
-    outline-offset: 1px;
+.container button:hover {
+    opacity: 0.9;
 }
 
 .links {
-    margin-top: 1rem;
+    margin-top: 1.5rem;
     display: flex;
-    gap: 1rem;
+    justify-content: center;
+    gap: 1.5rem;
     flex-wrap: wrap;
 }
 
 .links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+}
+
+.links a:hover {
     color: var(--text);
 }
 
 .error {
-    margin: 0.25rem 0 0;
+    margin: 0.5rem 0 0;
     color: var(--danger);
     font-size: 0.875rem;
 }
 
 .status {
-    margin-bottom: 1rem;
-    padding: 0.65rem 0.75rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 8px;
     background: var(--status-bg);
     color: var(--status-text);
+    text-align: center;
+    font-size: 0.9rem;
 }

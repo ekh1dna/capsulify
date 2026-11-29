@@ -1,53 +1,57 @@
 :root {
     color-scheme: light;
-    --bg: #f5f5f5;
+    --bg: #fcfcfb;
     --surface: #ffffff;
-    --text: #111827;
-    --muted: #4b5563;
-    --border: #d1d5db;
-    --soft-border: #e5e7eb;
-    --input-border: #9ca3af;
-    --primary: #111827;
+    --text: #1a1a1a;
+    --muted: #5e5e5e;
+    --border: #e8e8e6;
+    --soft-border: #f0f0ee;
+    --input-border: #dcdcdcda;
+    --primary: #1a1a1a;
     --primary-text: #ffffff;
     --secondary-bg: #ffffff;
-    --secondary-text: #111827;
-    --secondary-border: #9ca3af;
-    --danger: #b91c1c;
+    --secondary-text: #1a1a1a;
+    --secondary-border: #dcdcdcda;
+    --danger: #c44b4b;
     --danger-text: #ffffff;
-    --status-bg: #e5e7eb;
-    --status-text: #111827;
-    --error-bg: #fef2f2;
-    --error-border: #fca5a5;
+    --status-bg: #f7f7f5;
+    --status-text: #1a1a1a;
+    --error-bg: #fdf2f2;
+    --error-border: #f5cacca;
     --error-text: #991b1b;
-    --meta-bg: #f9fafb;
-    --meta-border: #e5e7eb;
-    --focus: #6b7280;
+    --meta-bg: #fafafa;
+    --meta-border: #eeeeec;
+    --focus: #a3a3a3;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 html[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #111827;
-    --surface: #1f2937;
-    --text: #f9fafb;
-    --muted: #d1d5db;
-    --border: #374151;
-    --soft-border: #374151;
-    --input-border: #4b5563;
-    --primary: #f9fafb;
-    --primary-text: #111827;
-    --secondary-bg: #1f2937;
-    --secondary-text: #f9fafb;
-    --secondary-border: #4b5563;
+    --bg: #1e1e1e;
+    --surface: #252525;
+    --text: #ececec;
+    --muted: #a0a0a0;
+    --border: #333333;
+    --soft-border: #2a2a2a;
+    --input-border: #404040;
+    --primary: #ececec;
+    --primary-text: #1e1e1e;
+    --secondary-bg: #252525;
+    --secondary-text: #ececec;
+    --secondary-border: #404040;
     --danger: #ef4444;
     --danger-text: #ffffff;
-    --status-bg: #374151;
-    --status-text: #f9fafb;
-    --error-bg: #7f1d1d;
-    --error-border: #b91c1c;
+    --status-bg: #2a2a2a;
+    --status-text: #ececec;
+    --error-bg: #3f1d1d;
+    --error-border: #5c2a2a;
     --error-text: #fecaca;
-    --meta-bg: #111827;
-    --meta-border: #374151;
-    --focus: #9ca3af;
+    --meta-bg: #222222;
+    --meta-border: #333333;
+    --focus: #666666;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 * {
@@ -56,13 +60,16 @@ html[data-theme="dark"] {
 
 body {
     margin: 0;
-    font-family: system-ui, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
 }
 
 button {
     font: inherit;
+    cursor: pointer;
 }
 
 .theme-toggle,
@@ -70,23 +77,25 @@ button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.45rem 0.7rem;
-    border: 1px solid var(--secondary-border);
-    border-radius: 6px;
-    background: var(--secondary-bg);
-    color: var(--secondary-text);
-    cursor: pointer;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
 }
 
 .theme-toggle:hover,
 .menu-toggle:hover {
-    border-color: var(--input-border);
+    background: var(--soft-border);
+    color: var(--text);
 }
 
 .theme-toggle:focus,
 .menu-toggle:focus {
     outline: 2px solid var(--focus);
-    outline-offset: 1px;
+    outline-offset: 2px;
 }
 
 .menu-toggle {
