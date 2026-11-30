@@ -1,3 +1,130 @@
+:where(.button, .link-button, .theme-toggle, .menu-toggle, .modal-close, .toast-close, .affix-button, .toolbar a, .pagination a, .pagination span.disabled, .container button) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--btn-gap);
+    flex: 0 0 auto;
+    height: var(--btn-height);
+    min-height: var(--btn-height);
+    padding: 0 var(--btn-padding);
+    margin: 0;
+    border: var(--btn-border-width) solid var(--btn-border);
+    border-radius: var(--btn-radius);
+    background: var(--btn-bg);
+    color: var(--btn-label);
+    font-family: inherit;
+    font-size: var(--btn-font-size);
+    font-weight: var(--btn-font-weight);
+    letter-spacing: var(--btn-tracking);
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--btn-duration) var(--btn-easing), border-color var(--btn-duration) var(--btn-easing), background-color var(--btn-duration) var(--btn-easing);
+}
+
+:where(.button, .link-button, .theme-toggle, .menu-toggle, .modal-close, .toast-close, .affix-button, .toolbar a, .pagination a, .pagination span.disabled, .container button)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--btn-duration) var(--btn-easing);
+}
+
+:where(.button, .link-button, .theme-toggle, .menu-toggle, .modal-close, .toast-close, .affix-button, .toolbar a, .pagination a, .container button):hover::before {
+    opacity: 0.08;
+}
+
+:where(.button, .link-button, .theme-toggle, .menu-toggle, .modal-close, .toast-close, .affix-button, .toolbar a, .pagination a, .container button):active::before {
+    opacity: 0.12;
+}
+
+:where(.button, .link-button, .theme-toggle, .menu-toggle, .modal-close, .toast-close, .affix-button, .toolbar a, .pagination a, .pagination span.disabled, .container button):focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+:where(.button.secondary, .link-button, .theme-toggle, .menu-toggle, .modal-close, .toast-close, .affix-button, .toolbar a, .pagination a) {
+    border-color: var(--btn-border-quiet);
+    color: var(--btn-label-quiet);
+}
+
+:where(.button.secondary, .link-button, .theme-toggle, .menu-toggle, .modal-close, .toast-close, .affix-button, .toolbar a, .pagination a):hover {
+    border-color: var(--btn-border);
+    color: var(--btn-label);
+}
+
+.button.danger,
+.button.danger:hover {
+    border-color: var(--btn-danger);
+    color: var(--btn-danger);
+}
+
+:where(.modal-close, .toast-close, .affix-button) {
+    width: var(--btn-height);
+    padding: 0;
+    font-size: 1.125rem;
+    font-weight: 400;
+}
+
+:where(.button, .link-button, .theme-toggle, .menu-toggle, .modal-close, .toast-close, .affix-button, .container button):is(:disabled, .disabled, [aria-disabled="true"]),
+.pagination span.disabled {
+    opacity: 0.38;
+    cursor: default;
+    pointer-events: none;
+}
+
+:where(.button, .container button).is-busy {
+    opacity: 1;
+    cursor: progress;
+    pointer-events: none;
+}
+
+:where(.button, .container button).is-busy::after {
+    content: "";
+    width: 15px;
+    height: 15px;
+    flex: 0 0 auto;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: btnSpin 0.6s linear infinite;
+}
+
+@keyframes btnSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.toolbar a.active {
+    border-color: var(--btn-border);
+    background: var(--status-bg);
+    color: var(--btn-label);
+}
+
+.pagination > span:not(.disabled) {
+    display: inline-flex;
+    align-items: center;
+    height: var(--btn-height);
+    padding: 0 0.25rem;
+    color: var(--muted);
+    font-size: var(--btn-font-size);
+}
+
+.menu-toggle {
+    display: none;
+}
+
 .shell {
     min-height: 100vh;
     display: flex;
@@ -39,7 +166,7 @@
     color: var(--muted);
     text-decoration: none;
     font-size: 0.95rem;
-    transition: color 0.2s ease;
+    transition: color var(--btn-duration) var(--btn-easing);
 }
 
 .nav a:hover,
@@ -49,25 +176,6 @@
 
 .nav form {
     margin: 0;
-}
-
-.link-button {
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    font: inherit;
-    cursor: pointer;
-    padding: 0;
-    transition: color 0.2s ease;
-}
-
-.link-button:hover {
-    color: var(--text);
-}
-
-.link-button:focus {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
 }
 
 .page {
@@ -106,7 +214,7 @@ textarea {
     background: var(--surface);
     color: var(--text);
     font: inherit;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color var(--btn-duration) var(--btn-easing), box-shadow var(--btn-duration) var(--btn-easing);
 }
 
 input:focus,
@@ -114,7 +222,7 @@ select:focus,
 textarea:focus {
     outline: none;
     border-color: var(--text);
-    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.16);
 }
 
 textarea {
@@ -122,38 +230,46 @@ textarea {
     min-height: 120px;
 }
 
-.button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.75rem 1.25rem;
-    border: 1px solid var(--primary);
-    border-radius: 8px;
-    background: var(--primary);
-    color: var(--primary-text);
-    text-decoration: none;
+.field {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.field label {
+    margin: 0;
+}
+
+.field-hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+}
+
+.field-error {
+    margin: 0;
+    color: var(--danger);
+    font-size: 0.8125rem;
     font-weight: 500;
-    transition: opacity 0.2s ease, transform 0.1s ease;
+    line-height: 1.45;
 }
 
-.button:hover {
-    opacity: 0.9;
-}
-
-.button:active {
-    transform: scale(0.98);
-}
-
-.button.secondary {
-    background: var(--secondary-bg);
-    color: var(--secondary-text);
-    border-color: var(--secondary-border);
-}
-
-.button.danger {
-    background: var(--danger);
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
     border-color: var(--danger);
-    color: var(--danger-text);
+}
+
+input[aria-invalid="true"]:focus,
+select[aria-invalid="true"]:focus,
+textarea[aria-invalid="true"]:focus {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px var(--error-bg);
+}
+
+input[readonly] {
+    background: var(--status-bg);
+    color: var(--muted);
 }
 
 .status {
@@ -191,6 +307,10 @@ textarea {
 }
 
 @media (max-width: 768px) {
+    .menu-toggle {
+        display: inline-flex;
+    }
+
     .topbar {
         align-items: flex-start;
         flex-direction: column;
@@ -223,6 +343,15 @@ textarea {
     .page {
         margin: 1rem 0.5rem;
         padding: 1rem;
-        border-radius: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

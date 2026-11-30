@@ -1,5 +1,6 @@
 @media (max-width: 768px) {
-    html, body {
+    html,
+    body {
         overflow-x: hidden;
         max-width: 100vw;
     }
@@ -8,6 +9,11 @@
         margin: 1rem 0.5rem;
         padding: 1rem;
         border-radius: 12px;
+    }
+
+    .container {
+        margin: 1.5rem 0.75rem;
+        padding: 1.5rem;
     }
 
     table.table {
@@ -40,6 +46,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 0.75rem;
         padding: 0.5rem 0;
         border-bottom: 1px solid var(--soft-border);
         text-align: right;
@@ -54,30 +61,27 @@
 
     table.table td::before {
         content: attr(data-label);
-        float: left;
         font-weight: 600;
         color: var(--muted);
         text-transform: uppercase;
         font-size: 0.75rem;
         letter-spacing: 0.05em;
+        text-align: left;
+        flex: 0 0 auto;
+    }
+
+    table.table td.actions-cell {
+        display: block;
+    }
+
+    table.table td.actions-cell::before {
+        display: block;
+        margin-bottom: 0.5rem;
     }
 
     .actions {
-        flex-direction: row;
-        gap: 0.5rem;
         justify-content: flex-end;
         width: 100%;
-        margin-top: 0.5rem;
-    }
-
-    .button,
-    .link-button,
-    button {
-        min-height: 44px;
-        padding: 0.6rem 1rem;
-        font-size: 0.9rem;
-        max-width: 100%;
-        box-sizing: border-box;
     }
 
     input[type="text"],
@@ -88,15 +92,12 @@
     select,
     textarea {
         font-size: 16px;
-        padding: 0.75rem;
         width: 100%;
         max-width: 100%;
-        box-sizing: border-box;
     }
 
     .form-actions {
         flex-direction: column-reverse;
-        gap: 0.5rem;
     }
 
     .form-actions .button {
@@ -106,7 +107,6 @@
     .filter-form {
         flex-direction: column;
         align-items: stretch;
-        gap: 0.5rem;
     }
 
     .filter-form label,
@@ -120,39 +120,21 @@
         min-width: unset;
     }
 
-    .toolbar {
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        justify-content: center;
+    .search-form {
+        flex-direction: column;
+        align-items: stretch;
     }
 
-    .toolbar a {
-        padding: 0.4rem 0.6rem;
-        font-size: 0.9rem;
-        white-space: nowrap;
+    .toolbar {
+        justify-content: flex-start;
     }
 
     .meta {
         grid-template-columns: 1fr;
-        gap: 0.5rem;
-    }
-
-    .pagination {
-        justify-content: center;
-        gap: 0.5rem;
-        flex-wrap: wrap;
-    }
-
-    .pagination a,
-    .pagination span {
-        padding: 0.4rem 0.6rem;
-        font-size: 0.9rem;
     }
 
     .modal {
         max-width: calc(100vw - 2rem);
-        margin: 1rem;
-        box-sizing: border-box;
     }
 
     .modal-actions {
@@ -169,6 +151,5 @@
         bottom: 0.5rem;
         width: auto;
         max-width: calc(100vw - 1rem);
-        box-sizing: border-box;
     }
 }

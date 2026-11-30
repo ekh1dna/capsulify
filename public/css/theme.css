@@ -6,24 +6,40 @@
     --muted: #5e5e5e;
     --border: #e8e8e6;
     --soft-border: #f0f0ee;
-    --input-border: #dcdcdcda;
+    --input-border: #dcdcdc;
     --primary: #1a1a1a;
     --primary-text: #ffffff;
     --secondary-bg: #ffffff;
     --secondary-text: #1a1a1a;
-    --secondary-border: #dcdcdcda;
-    --danger: #c44b4b;
+    --secondary-border: #dcdcdc;
+    --danger: #b3261e;
     --danger-text: #ffffff;
     --status-bg: #f7f7f5;
     --status-text: #1a1a1a;
     --error-bg: #fdf2f2;
-    --error-border: #f5cacca;
-    --error-text: #991b1b;
+    --error-border: #f5caca;
+    --error-text: #8c1d18;
     --meta-bg: #fafafa;
     --meta-border: #eeeeec;
-    --focus: #a3a3a3;
+    --focus: #1a1a1a;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03);
     --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --btn-height: 40px;
+    --btn-radius: 20px;
+    --btn-padding: 24px;
+    --btn-gap: 8px;
+    --btn-border-width: 1px;
+    --btn-font-size: 0.875rem;
+    --btn-font-weight: 500;
+    --btn-tracking: 0.00625em;
+    --btn-bg: var(--surface);
+    --btn-label: var(--text);
+    --btn-border: var(--text);
+    --btn-label-quiet: var(--muted);
+    --btn-border-quiet: #6b6b6b;
+    --btn-danger: var(--danger);
+    --btn-duration: 150ms;
+    --btn-easing: cubic-bezier(0.2, 0, 0, 1);
 }
 
 html[data-theme="dark"] {
@@ -40,22 +56,47 @@ html[data-theme="dark"] {
     --secondary-bg: #252525;
     --secondary-text: #ececec;
     --secondary-border: #404040;
-    --danger: #ef4444;
-    --danger-text: #ffffff;
+    --danger: #f2b8b5;
+    --danger-text: #601410;
     --status-bg: #2a2a2a;
     --status-text: #ececec;
     --error-bg: #3f1d1d;
     --error-border: #5c2a2a;
-    --error-text: #fecaca;
+    --error-text: #f9dedc;
     --meta-bg: #222222;
     --meta-border: #333333;
-    --focus: #666666;
+    --focus: #ececec;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
     --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --btn-border-quiet: #9a9a9a;
 }
 
 * {
     box-sizing: border-box;
+}
+
+html {
+    scrollbar-color: var(--btn-border-quiet) var(--bg);
+    scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--btn-border-quiet);
+    border: 2px solid var(--bg);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--btn-label);
 }
 
 body {
@@ -69,37 +110,6 @@ body {
 
 button {
     font: inherit;
-    cursor: pointer;
-}
-
-.theme-toggle,
-.menu-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.4rem 0.8rem;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--muted);
-    font-size: 0.9rem;
-    transition: all 0.2s ease;
-}
-
-.theme-toggle:hover,
-.menu-toggle:hover {
-    background: var(--soft-border);
-    color: var(--text);
-}
-
-.theme-toggle:focus,
-.menu-toggle:focus {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-}
-
-.menu-toggle {
-    display: none;
 }
 
 .auth-topbar {
@@ -109,10 +119,4 @@ button {
     padding: 0 1rem;
     display: flex;
     justify-content: flex-end;
-}
-
-@media (max-width: 768px) {
-    .menu-toggle {
-        display: inline-flex;
-    }
 }

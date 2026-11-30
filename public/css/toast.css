@@ -24,7 +24,7 @@
     box-shadow: var(--shadow-md);
     opacity: 1;
     transform: translateY(0);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition: opacity 0.3s var(--btn-easing), transform 0.3s var(--btn-easing);
     animation: toastSlideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -45,7 +45,7 @@
 }
 
 .toast-success {
-    border-left: 4px solid var(--primary);
+    border-left: 4px solid var(--btn-border);
 }
 
 .toast-danger {
@@ -59,27 +59,4 @@
     flex: 1 1 auto;
     line-height: 1.4;
     font-size: 0.95rem;
-}
-
-.toast-close {
-    flex: 0 0 auto;
-    width: 1.5rem;
-    height: 1.5rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: inherit;
-    opacity: 0.6;
-    font-size: 1rem;
-    line-height: 1;
-    cursor: pointer;
-    transition: opacity 0.2s ease;
-}
-
-.toast-close:hover {
-    opacity: 1;
 }

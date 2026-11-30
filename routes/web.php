@@ -12,7 +12,7 @@ use App\Http\Controllers\SearchController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return redirect()->route(auth()->check() ? 'home' : 'login');
+    return view('landing');
 });
 
 Route::middleware('guest')->group(function () {
@@ -45,4 +45,3 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/search', [SearchController::class, 'index'])->name('search');
 });
-// test reinit

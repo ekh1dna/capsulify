@@ -1,109 +1,136 @@
+.auth-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
 .container {
-    max-width: 400px;
-    margin: 4rem auto;
+    width: 100%;
+    max-width: 420px;
+    margin: 2.5rem auto 3rem;
     padding: 2rem;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
     box-shadow: var(--shadow-md);
+    animation: authIn 0.4s var(--btn-easing) both;
 }
 
-.container-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
-}
-
-.brand {
-    font-weight: 700;
-    color: var(--text);
-    text-decoration: none;
-    font-size: 1.25rem;
-}
-
-h1 {
-    margin: 0 0 1.5rem;
-    font-size: 1.25rem;
-    font-weight: 600;
-    text-align: center;
-}
-
-label {
+.auth-brand {
     display: block;
-    margin: 1rem 0 0.5rem;
-    font-weight: 500;
-    color: var(--text);
-    font-size: 0.95rem;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
 }
 
-input {
+.auth-head {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: center;
+    text-align: center;
+    margin-bottom: 1.75rem;
+    animation: authIn 0.4s var(--btn-easing) 0.04s both;
+}
+
+.auth-head h1 {
+    margin: 0;
+    font-size: 1.375rem;
+    letter-spacing: -0.02em;
+}
+
+.auth-lede {
+    margin: 0;
+    max-width: 30ch;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.auth-form {
+    display: grid;
+    gap: 1.25rem;
+    animation: authIn 0.45s var(--btn-easing) 0.1s both;
+}
+
+.auth-submit {
     width: 100%;
+    margin-top: 0.25rem;
+}
+
+.control-affix {
+    position: relative;
+    display: block;
+}
+
+.control-affix input {
+    padding-right: calc(var(--btn-height) + 14px);
+}
+
+.affix-button {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+}
+
+.affix-icon {
+    display: block;
+}
+
+.affix-icon[hidden] {
+    display: none;
+}
+
+.auth-alert {
+    margin: 0;
     padding: 0.75rem 1rem;
-    border: 1px solid var(--input-border);
+    border: 1px solid var(--error-border);
     border-radius: 8px;
-    background: var(--surface);
-    color: var(--text);
-    font: inherit;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-input:focus {
-    outline: none;
-    border-color: var(--text);
-    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
-}
-
-.container button {
-    margin-top: 1.5rem;
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid var(--primary);
-    border-radius: 8px;
-    background: var(--primary);
-    color: var(--primary-text);
-    font-weight: 500;
-    cursor: pointer;
-    transition: opacity 0.2s ease;
-}
-
-.container button:hover {
-    opacity: 0.9;
+    background: var(--error-bg);
+    color: var(--error-text);
+    font-size: 0.875rem;
+    line-height: 1.45;
 }
 
 .links {
-    margin-top: 1.5rem;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--soft-border);
     display: flex;
     justify-content: center;
     gap: 1.5rem;
     flex-wrap: wrap;
+    animation: authIn 0.45s var(--btn-easing) 0.16s both;
 }
 
 .links a {
     color: var(--muted);
     text-decoration: none;
     font-size: 0.9rem;
-    transition: color 0.2s ease;
+    border-bottom: 1px solid transparent;
+    transition: color var(--btn-duration) var(--btn-easing), border-color var(--btn-duration) var(--btn-easing);
 }
 
 .links a:hover {
     color: var(--text);
+    border-bottom-color: var(--btn-border-quiet);
 }
 
-.error {
-    margin: 0.5rem 0 0;
-    color: var(--danger);
-    font-size: 0.875rem;
+.links a:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
 }
 
-.status {
-    margin-bottom: 1.5rem;
-    padding: 1rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--status-bg);
-    color: var(--status-text);
-    text-align: center;
-    font-size: 0.9rem;
+@keyframes authIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

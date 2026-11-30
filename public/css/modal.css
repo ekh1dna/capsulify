@@ -26,7 +26,7 @@ body.modal-open {
     border: 1px solid var(--border);
     border-radius: 16px;
     box-shadow: var(--shadow-md);
-    animation: modalFadeIn 0.2s ease-out;
+    animation: modalFadeIn 0.2s cubic-bezier(0.2, 0, 0, 1);
 }
 
 @keyframes modalFadeIn {
@@ -53,28 +53,6 @@ body.modal-open {
     margin: 0;
     font-size: 1.1rem;
     font-weight: 600;
-}
-
-.modal-close {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--muted);
-    font-size: 1.25rem;
-    line-height: 1;
-    cursor: pointer;
-    transition: background 0.2s ease;
-}
-
-.modal-close:hover {
-    background: var(--soft-border);
-    color: var(--text);
 }
 
 .modal-body {
