@@ -33,7 +33,7 @@ class RegisterRequest extends FormRequest
                 'max:255',
                 Rule::unique('users', 'email'),
             ],
-            'password' => ['bail', 'required', 'string', 'min:8'],
+            'password' => ['bail', 'required', 'string', 'min:6', 'max:255', 'regex:/[A-Za-zА-Яа-яЁё]/', 'regex:/[0-9]/'],
         ];
     }
 
@@ -49,7 +49,9 @@ class RegisterRequest extends FormRequest
             'email.max' => 'Email слишком длинный.',
             'email.unique' => 'Этот email уже занят.',
             'password.required' => 'Укажите пароль.',
-            'password.min' => 'Пароль должен быть не короче 8 символов.',
+            'password.min' => 'Пароль должен содержать не менее 6 символов.',
+            'password.max' => 'Пароль слишком длинный.',
+            'password.regex' => 'Пароль должен содержать буквы и цифры.',
         ];
     }
 }

@@ -24,7 +24,7 @@ class ResetPasswordRequest extends FormRequest
         return [
             'token' => ['bail', 'required', 'string'],
             'email' => ['bail', 'required', 'string', 'email:rfc', new EmailWithDomain],
-            'password' => ['bail', 'required', 'string', 'min:8'],
+            'password' => ['bail', 'required', 'string', 'min:6', 'max:255', 'regex:/[A-Za-zА-Яа-яЁё]/', 'regex:/[0-9]/'],
         ];
     }
 
@@ -35,7 +35,9 @@ class ResetPasswordRequest extends FormRequest
             'email.required' => 'Укажите email.',
             'email.email' => 'Укажите корректный email.',
             'password.required' => 'Укажите новый пароль.',
-            'password.min' => 'Пароль должен быть не короче 8 символов.',
+            'password.min' => 'Пароль должен содержать не менее 6 символов.',
+            'password.max' => 'Пароль слишком длинный.',
+            'password.regex' => 'Пароль должен содержать буквы и цифры.',
         ];
     }
 }

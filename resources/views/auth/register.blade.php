@@ -10,7 +10,7 @@
 
         <label>
             Имя пользователя
-            <input type="text" name="username" value="{{ old('username') }}" required>
+            <input type="text" name="username" value="{{ old('username') }}" minlength="3" maxlength="20" required>
         </label>
         @error('username')
             <p class="error">{{ $message }}</p>
@@ -26,8 +26,9 @@
 
         <label>
             Пароль
-            <input type="password" name="password" required>
+            <input type="password" name="password" minlength="6" required>
         </label>
+        <p class="hint">Не менее 6 символов, обязательно буквы и цифры.</p>
         @error('password')
             <p class="error">{{ $message }}</p>
         @enderror
