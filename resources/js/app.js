@@ -37,134 +37,165 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    var modalBackdrop = document.getElementById('confirm-modal');
-    var modalTitle = document.getElementById('confirm-title');
-    var modalMessage = document.getElementById('confirm-description');
-    var modalConfirmButton = document.querySelector('[data-modal-confirm]');
-    var modalCancelButton = document.querySelector('[data-modal-cancel]');
-    var modalCloseButton = document.querySelector('[data-modal-close]');
-    var pendingForm = null;
+    var activeModal = null;
     var lastFocusedElement = null;
 
-    var getFocusableElements = function () {
-        if (!modalBackdrop || modalBackdrop.hidden) {
-            return [];
-        }
-
+    var getFocusable = function (modal) {
         return Array.prototype.slice.call(
-            modalBackdrop.querySelectorAll(
-                'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            modal.querySelectorAll(
+                'button:not([disabled]), input:not([disabled]), [href], select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
             )
         );
     };
 
-    var closeModal = function () {
-        if (!modalBackdrop) {
+    var openModal = function (modal, focusTarget) {
+        if (!modal) {
             return;
         }
 
-        modalBackdrop.hidden = true;
+        activeModal = modal;
+        lastFocusedElement = document.activeElement;
+        modal.hidden = false;
+        document.body.classList.add('modal-open');
+
+        if (focusTarget) {
+            focusTarget.focus();
+        }
+    };
+
+    var closeModal = function () {
+        if (!activeModal) {
+            return;
+        }
+
+        activeModal.hidden = true;
         document.body.classList.remove('modal-open');
-        pendingForm = null;
-
-        if (modalConfirmButton) {
-            modalConfirmButton.disabled = false;
-        }
-
-        if (modalCancelButton) {
-            modalCancelButton.disabled = false;
-        }
+        activeModal = null;
 
         if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
             lastFocusedElement.focus();
         }
     };
 
-    var openConfirmModal = function (form) {
-        if (!modalBackdrop || !modalTitle || !modalMessage || !modalConfirmButton || !modalCancelButton) {
-            form.dataset.confirmReady = '1';
-            form.submit();
-            return;
-        }
-
-        pendingForm = form;
-        lastFocusedElement = document.activeElement;
-
-        modalTitle.textContent = form.dataset.confirmTitle || 'Подтверждение действия';
-        modalMessage.textContent = form.dataset.confirm || 'Вы уверены?';
-        modalConfirmButton.textContent = form.dataset.confirmSubmit || 'Подтвердить';
-        modalCancelButton.textContent = form.dataset.confirmCancel || 'Отмена';
-
-        modalBackdrop.hidden = false;
-        document.body.classList.add('modal-open');
-        modalCancelButton.focus();
-    };
+    var confirmModal = document.getElementById('confirm-modal');
+    var confirmTitle = document.getElementById('confirm-title');
+    var confirmMessage = document.getElementById('confirm-description');
+    var confirmButton = document.querySelector('[data-modal-confirm]');
+    var cancelButton = document.querySelector('[data-modal-cancel]');
+    var closeButton = document.querySelector('[data-modal-close]');
+    var pendingForm = null;
 
     document.addEventListener('submit', function (event) {
         var form = event.target;
 
-        if (!(form instanceof HTMLFormElement)) {
-            return;
-        }
-
-        if (!form.dataset.confirm) {
-            return;
-        }
-
-        if (form.dataset.confirmReady === '1') {
+        if (!(form instanceof HTMLFormElement) || !form.dataset.confirm || form.dataset.confirmReady === '1') {
             return;
         }
 
         event.preventDefault();
-        openConfirmModal(form);
+        pendingForm = form;
+
+        if (confirmTitle) {
+            confirmTitle.textContent = form.dataset.confirmTitle || 'Подтверждение действия';
+        }
+
+        if (confirmMessage) {
+            confirmMessage.textContent = form.dataset.confirm || 'Вы уверены?';
+        }
+
+        if (confirmButton) {
+            confirmButton.textContent = form.dataset.confirmSubmit || 'Подтвердить';
+        }
+
+        if (cancelButton) {
+            cancelButton.textContent = form.dataset.confirmCancel || 'Отмена';
+        }
+
+        openModal(confirmModal, cancelButton);
     });
 
-    if (modalConfirmButton) {
-        modalConfirmButton.addEventListener('click', function () {
+    if (confirmButton) {
+        confirmButton.addEventListener('click', function () {
             if (!pendingForm) {
                 closeModal();
                 return;
             }
 
-            modalConfirmButton.disabled = true;
+            var form = pendingForm;
+            pendingForm = null;
+            form.dataset.confirmReady = '1';
+            closeModal();
 
-            if (modalCancelButton) {
-                modalCancelButton.disabled = true;
-            }
-
-            pendingForm.dataset.confirmReady = '1';
-
-            if (typeof pendingForm.requestSubmit === 'function') {
-                pendingForm.requestSubmit();
+            if (typeof form.requestSubmit === 'function') {
+                form.requestSubmit();
             } else {
-                pendingForm.submit();
+                form.submit();
             }
         });
     }
 
-    if (modalCancelButton) {
-        modalCancelButton.addEventListener('click', closeModal);
-    }
-
-    if (modalCloseButton) {
-        modalCloseButton.addEventListener('click', closeModal);
-    }
-
-    if (modalBackdrop) {
-        modalBackdrop.addEventListener('mousedown', function (event) {
-            if (event.target === modalBackdrop) {
-                closeModal();
-            }
+    if (cancelButton) {
+        cancelButton.addEventListener('click', function () {
+            pendingForm = null;
+            closeModal();
         });
     }
+
+    if (closeButton) {
+        closeButton.addEventListener('click', function () {
+            pendingForm = null;
+            closeModal();
+        });
+    }
+
+    var renameModal = document.getElementById('rename-modal');
+    var renameForm = document.getElementById('rename-form');
+    var renameInput = document.getElementById('rename-input');
+    var renameCancel = document.querySelector('[data-rename-cancel]');
+    var renameClose = document.querySelector('[data-rename-close]');
+
+    document.addEventListener('click', function (event) {
+        var trigger = event.target.closest ? event.target.closest('[data-rename]') : null;
+
+        if (!trigger) {
+            return;
+        }
+
+        event.preventDefault();
+
+        if (renameForm) {
+            renameForm.action = trigger.getAttribute('data-rename-url') || renameForm.action;
+        }
+
+        if (renameInput) {
+            renameInput.value = '';
+        }
+
+        openModal(renameModal, renameInput);
+    });
+
+    if (renameCancel) {
+        renameCancel.addEventListener('click', closeModal);
+    }
+
+    if (renameClose) {
+        renameClose.addEventListener('click', closeModal);
+    }
+
+    document.addEventListener('mousedown', function (event) {
+        if (activeModal && event.target === activeModal) {
+            closeModal();
+        }
+    });
 
     document.addEventListener('keydown', function (event) {
-        if (!modalBackdrop || modalBackdrop.hidden) {
+        if (!activeModal) {
             return;
         }
 
         if (event.key === 'Escape') {
             event.preventDefault();
+            pendingForm = null;
             closeModal();
             return;
         }
@@ -173,7 +204,7 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        var focusable = getFocusableElements();
+        var focusable = getFocusable(activeModal);
 
         if (focusable.length === 0) {
             event.preventDefault();
@@ -200,10 +231,8 @@ document.addEventListener('DOMContentLoaded', function () {
     toasts.forEach(function (toast, index) {
         toast.setAttribute('data-toast-initialized', '1');
 
-        var closeButton = toast.querySelector('.toast-close');
-        var timeoutId = null;
-
-        var hideToast = function () {
+        var closeBtn = toast.querySelector('.toast-close');
+        var timeoutId = window.setTimeout(function () {
             toast.classList.add('is-hiding');
 
             window.setTimeout(function () {
@@ -211,22 +240,20 @@ document.addEventListener('DOMContentLoaded', function () {
                     toast.parentNode.removeChild(toast);
                 }
             }, 200);
-        };
+        }, 5000 + index * 250);
 
-        var scheduleHide = function () {
-            timeoutId = window.setTimeout(hideToast, 5000 + index * 250);
-        };
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function () {
+                window.clearTimeout(timeoutId);
 
-        if (closeButton) {
-            closeButton.addEventListener('click', function () {
-                if (timeoutId) {
-                    window.clearTimeout(timeoutId);
-                }
+                toast.classList.add('is-hiding');
 
-                hideToast();
+                window.setTimeout(function () {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 200);
             });
         }
-
-        scheduleHide();
     });
 });

@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="{{ asset('css/categories.css') }}?v={{ filemtime(public_path('css/categories.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/notes.css') }}?v={{ filemtime(public_path('css/notes.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/search.css') }}?v={{ filemtime(public_path('css/search.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}?v={{ filemtime(public_path('css/dashboard.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/modal.css') }}?v={{ filemtime(public_path('css/modal.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/toast.css') }}?v={{ filemtime(public_path('css/toast.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/mobile.css') }}?v={{ filemtime(public_path('css/mobile.css')) }}">
@@ -28,13 +29,13 @@
                 <a href="{{ route('notes.index') }}">Заметки</a>
                 <a href="{{ route('search') }}">Поиск</a>
 
-                <button class="theme-toggle nav-item" type="button" aria-pressed="false">Тема</button>
-
-                <form method="POST" action="{{ route('logout') }}" class="nav-form">
+                <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="link-button nav-item">Выйти</button>
+                    <button type="submit" class="link-button">Выйти</button>
                 </form>
             </nav>
+
+            <button class="theme-toggle" type="button" aria-pressed="false">Тема</button>
         </header>
 
         <main class="page">
@@ -44,6 +45,7 @@
     </div>
 
     @include('partials.modal')
+    @include('partials.rename-modal')
     @include('partials.toasts')
 
     <script src="{{ asset('js/app.js') }}?v={{ filemtime(public_path('js/app.js')) }}" defer></script>

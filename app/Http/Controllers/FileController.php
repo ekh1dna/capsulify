@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\RenameFileRequest;
 use App\Http\Requests\StoreFileRequest;
 use App\Models\File;
 use Illuminate\Http\RedirectResponse;
@@ -43,17 +44,28 @@ class FileController extends Controller
 
         $uploaded = $request->file('file');
         $extension = strtolower($uploaded->getClientOriginalExtension());
-        $storedName = (string) Str::uuid().'.'.$extension;
-        $directory = 'users/'.$request->user()->id.'/files';
+        $storedName = (string) Str::uuid() . '.' . $extension;
+        $directory = 'users/' . $request->user()->id . '/files';
 
         $uploaded->storeAs($directory, $storedName, 'local');
 
         $request->user()->files()->create([
             'file_name' => $uploaded->getClientOriginalName(),
-            'file_path' => $directory.'/'.$storedName,
+            'file_path' => $directory . '/' . $storedName,
         ]);
 
         return redirect()->route('files.index')->with('status', 'Файл загружен.');
+    }
+
+    public function rename(RenameFileRequest $request, string $file): RedirectResponse
+    {
+        $fileModel = $request->user()->files()->findOrFail($file);
+
+        $this->authorize('update', $fileModel);
+
+        $fileModel->update($request->validated());
+
+        return redirect()->route('files.index')->with('status', 'Файл переименован.');
     }
 
     public function download(string $file): StreamedResponse

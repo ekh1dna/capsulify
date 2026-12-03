@@ -10,10 +10,8 @@
 
     <div class="toolbar">
         <span>Сортировка:</span>
-        <a class="{{ $direction === 'desc' ? 'active' : '' }}"
-            href="{{ route('files.index', ['direction' => 'desc']) }}">Сначала новые</a>
-        <a class="{{ $direction === 'asc' ? 'active' : '' }}"
-            href="{{ route('files.index', ['direction' => 'asc']) }}">Сначала старые</a>
+        <a class="{{ $direction === 'desc' ? 'active' : '' }}" href="{{ route('files.index', ['direction' => 'desc']) }}">Сначала новые</a>
+        <a class="{{ $direction === 'asc' ? 'active' : '' }}" href="{{ route('files.index', ['direction' => 'asc']) }}">Сначала старые</a>
     </div>
 
     @if ($files->isEmpty())
@@ -30,15 +28,18 @@
             <tbody>
                 @foreach ($files as $file)
                     <tr>
-                        <td>{{ $file->file_name }}</td>
-                        <td>{{ $file->created_at->format('d.m.Y H:i') }}</td>
-                        <td class="actions">
-                            <a class="button secondary" href="{{ route('files.download', $file) }}">Скачать</a>
-                            <form method="POST" action="{{ route('files.destroy', $file) }}" data-confirm="Удалить файл?">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="button danger">Удалить</button>
-                            </form>
+                        <td data-label="Имя файла">{{ $file->file_name }}</td>
+                        <td data-label="Загружен">{{ $file->created_at->format('d.m.Y H:i') }}</td>
+                        <td data-label="Действия" class="actions-cell">
+                            <div class="actions">
+                                <a class="button secondary" href="{{ route('files.download', $file) }}">Скачать</a>
+                                <button type="button" class="button secondary" data-rename data-rename-url="{{ route('files.rename', $file) }}">Переименовать</button>
+                                <form method="POST" action="{{ route('files.destroy', $file) }}" data-confirm="Удалить файл?">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="button danger">Удалить</button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 @endforeach
